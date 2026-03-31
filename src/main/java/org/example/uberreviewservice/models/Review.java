@@ -18,34 +18,15 @@ import java.util.Date;
 
 @Entity  // this annotation indicates that the class 'Review' is a JPA entity, which means it will be mapped to a database table
 @Table(name = "reviews") // this annotation specifies the name of the database table that will be used to store instances of the 'Review' entity
-public class Review {
+@Inheritance(strategy = InheritanceType.JOINED) // in this table per class strategy, each class in the inheritance hierarchy is mapped to its own database table, and the tables are joined together using a common primary key. This allows for more efficient querying and better performance when working with large datasets, as it avoids the need for complex joins and can take advantage of database indexing to optimize query performance.
+public class Review extends BaseModel {
 
-    @Id // this annotation indicates that the field 'id' is the primary key of the entity
-    @GeneratedValue(strategy = GenerationType.SEQUENCE) // this annotation specifies that the value of 'id' will be generated automatically using a sequence strategy, which is a common way to generate unique identifiers in databases
-    private Long id;
+
 
     @Column(nullable = false)
     private String content;
 
     String rating;
 
-    @Column(nullable = false)
-    @Temporal(TemporalType.TIMESTAMP) // this annotation specifies that the field 'createdAt' should be treated as a timestamp in the database, which means it will store both date and time information
-    Date createdAt;
 
-    @Column(nullable = false)
-    @Temporal(TemporalType.TIMESTAMP) // this annotation specifies that the field 'createdAt' should be treated as a timestamp in the database, which means it will store both date and time information
-    Date updatedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        Date now = new Date();
-        this.createdAt = now;
-        this.updatedAt = now;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = new Date();
-    }
 }

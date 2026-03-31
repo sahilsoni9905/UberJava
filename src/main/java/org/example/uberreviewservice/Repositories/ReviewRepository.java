@@ -9,11 +9,7 @@ import org.springframework.stereotype.Repository;
 
 // we change class to interface because Spring Data JPA provides a set of pre-defined methods for performing common database operations, such as saving, finding, and deleting entities. By extending the JpaRepository interface, we can take advantage of these methods without having to implement them ourselves. This allows us to focus on defining custom queries and business logic specific to our application, rather than worrying about the underlying database interactions.
 // and the class cant be instantiated because it is an interface, which means it cannot be directly instantiated. Instead, Spring Data JPA will automatically create a proxy implementation of the interface at runtime, which will handle the actual database operations based on the methods defined in the interface and the underlying JPA implementation.
-public interface ReviewRepository extends JpaRepository<Review , Long> {
+public interface ReviewRepository extends JpaRepository<Review , Long> { // this jpa repository provides a set of pre-defined methods for performing common database operations, such as saving, finding, and deleting entities. By extending the JpaRepository interface, we can take advantage of these methods without having to implement them ourselves. This allows us to focus on defining custom queries and business logic specific to our application, rather than worrying about the underlying database interactions.
 
 
-    Review review = Review.builder()
-            .content("Great ride!")
-            .rating("5 stars")
-            .build();
 }
